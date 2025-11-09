@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚂 Train Friends Fun Zone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #667eea;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+        }
+
+        nav ul li a:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 100px 20px 50px;
+            scroll-margin-top: 60px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #764ba2;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            font-weight: bold;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        .train-animation {
+            font-size: 4em;
+            animation: trainMove 3s ease-in-out infinite;
+            display: inline-block;
+            margin: 20px 0;
+        }
+
+        @keyframes trainMove {
+            0%, 100% { transform: translateX(-20px); }
+            50% { transform: translateX(20px); }
+        }
+
+        .floating-hearts {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .floating-icon {
+            position: fixed;
+            font-size: 3em;
+            animation: floatUp 3s ease-out forwards;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+
+        .message-box {
+            background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2d3436;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: popIn 0.5s ease;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .game-area {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .game-input {
+            padding: 15px;
+            font-size: 1.2em;
+            border: 3px solid #667eea;
+            border-radius: 15px;
+            width: 200px;
+            text-align: center;
+            margin: 10px;
+        }
+
+        .profile-card {
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 15px 0;
+            text-align: left;
+        }
+
+        .profile-item {
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(255,255,255,0.7);
+            border-radius: 15px;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-icon {
+            font-size: 1.5em;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            z-index: 999;
+            animation: confettiFall 3s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .btn-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .mood-btn {
+            padding: 20px;
+            font-size: 2em;
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mood-btn:hover {
+            background: #667eea;
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .emoji-rain {
+            position: fixed;
+            font-size: 2.5em;
+            pointer-events: none;
+            z-index: 999;
+            animation: emojiRain 4s ease-out forwards;
+        }
+
+        @keyframes emojiRain {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .score-display {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 1.2em;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            h2 { font-size: 1.5em; }
+            .container { padding: 25px; }
+            nav ul { gap: 10px; }
+            nav ul li a { font-size: 0.8em; padding: 6px 12px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#home">🏠 Home</a></li>
+            <li><a href="#messages">💬 Messages</a></li>
+            <li><a href="#games">🎮 Games</a></li>
+            <li><a href="#hearts">💖 Hearts</a></li>
+            <li><a href="#confetti">🎉 Confetti</a></li>
+            <li><a href="#surprise">✨ Surprise</a></li>
+            <li><a href="#profile">👤 Profile</a></li>
+        </ul>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <section id="home">
+    <div class="container">
+        <h1>🚂 Train Friends Fun Zone 😎🎉</h1>
+        <div class="train-animation">🚂💨</div>
+        <p class="subtitle">
+            Hey <strong>Sapna</strong>! 😄 Welcome to the most fun place on the internet! 🌸<br>
+            Explore games, messages, and surprises made just for you! 🎉<br>
+            Every click brings a smile and a little joy! 🌟
+        </p>
+        <button class="btn" onclick="createFloatingTrains()">Start the Fun! 🎊</button>
+    </div>
+</section>
+
+
+    <!-- FUN MESSAGES SECTION -->
+   <section id="messages">
+    <div class="container">
+        <h2>💬 Fun Messages Station</h2>
+        <p class="subtitle">Click the button for a surprise message! 😊</p>
+        <button class="btn" onclick="showRandomMessage()">Get a Message! 📨</button>
+        <div id="messageDisplay"></div>
+        <p class="friend-message">Hey Sapna! 😄 Your smile is seriously contagious 🌸✨ Keep shining and spreading happiness everywhere! 🎉</p>
+    </div>
+</section>
+
+
+
+    <!-- MINI GAMES SECTION -->
+    <section id="games">
+        <div class="container">
+            <h2>🎮 Mini Games Zone</h2>
+            
+            <!-- Guess the Number -->
+            <div class="game-area">
+                <h3>🎯 Guess the Number (1-10)</h3>
+                <p>Can you guess what number I'm thinking of?</p>
+                <input type="number" id="guessInput" class="game-input" min="1" max="10" placeholder="1-10">
+                <button class="btn" onclick="checkGuess()">Guess! 🎲</button>
+                <div id="guessResult"></div>
+            </div>
+
+            <!-- Mood Picker -->
+            <div class="game-area">
+                <h3>😊 How are you feeling today?</h3>
+                <div class="btn-grid">
+                    <button class="mood-btn" onclick="selectMood('😄')">😄</button>
+                    <button class="mood-btn" onclick="selectMood('😎')">😎</button>
+                    <button class="mood-btn" onclick="selectMood('🥳')">🥳</button>
+                    <button class="mood-btn" onclick="selectMood('😌')">😌</button>
+                </div>
+                <div id="moodResult"></div>
+            </div>
+
+            <!-- Rock Paper Scissors -->
+            <div class="game-area">
+                <h3>✊✋✌️ Rock Paper Scissors</h3>
+                <div class="btn-grid">
+                    <button class="btn" onclick="playRPS('rock')">✊ Rock</button>
+                    <button class="btn" onclick="playRPS('paper')">✋ Paper</button>
+                    <button class="btn" onclick="playRPS('scissors')">✌️ Scissors</button>
+                </div>
+                <div id="rpsResult"></div>
+                <div class="score-display" id="rpsScore">Wins: 0 | Losses: 0 | Ties: 0</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FLOATING HEARTS SECTION -->
+    <section id="hearts">
+        <div class="container">
+            <h2>💖 Floating Hearts & Icons</h2>
+            <p class="subtitle">Click to create magical floating hearts and trains! ✨</p>
+            <button class="btn" onclick="createFloatingHearts()">💖 Hearts!</button>
+            <button class="btn" onclick="createFloatingTrains()">🚂 Trains!</button>
+            <button class="btn" onclick="createFloatingStars()">⭐ Stars!</button>
+        </div>
+    </section>
+
+    <!-- CONFETTI SECTION -->
+    <section id="confetti">
+        <div class="container">
+            <h2>🎉 Confetti Celebration!</h2>
+            <p class="subtitle">Make it rain confetti! 🎊</p>
+            <button class="btn" onclick="createConfetti()">🎉 Confetti Blast!</button>
+            <button class="btn" onclick="createMegaConfetti()">💥 MEGA Confetti!</button>
+        </div>
+    </section>
+
+    <!-- SURPRISE SECTION -->
+    <section id="surprise">
+        <div class="container">
+            <h2>✨ Surprise Zone!</h2>
+            <p class="subtitle">Click for amazing surprises! 🎁</p>
+            <button class="btn" onclick="emojiRain('🚂')">🚂 Train Rain</button>
+            <button class="btn" onclick="emojiRain('🌟')">🌟 Star Shower</button>
+            <button class="btn" onclick="emojiRain('🎉')">🎉 Party Time</button>
+            <button class="btn" onclick="emojiRain('💖')">💖 Love Rain</button>
+            <button class="btn" onclick="emojiRain('😄')">😄 Smile Storm</button>
+            <button class="btn" onclick="ultimateSurprise()">🎁 Ultimate Surprise!</button>
+        </div>
+    </section>
+
+    <!-- PROFILE SECTION -->
+    <section id="profile">
+        <div class="container">
+            <h2>👤 Train Friend Profile</h2>
+            <div class="profile-card">
+                <div class="profile-item">
+                    <span class="profile-icon">🎭</span>
+                    <strong>Nickname:</strong> Train Friend 🚂
+                </div>
+                <div class="profile-item">
+                    <span class="profile-icon">🏠</span>
+                    <strong>Address:</strong> Luckeesarai, Bihar 🌟
+                </div>
+                <div class="profile-item">
+                    <span class="profile-icon">🎓</span>
+                    <strong>College:</strong> BRMT College Of Education 😄
+                </div>
+                <div class="profile-item">
+                    <span class="profile-icon">📍</span>
+                    <strong>Current Location:</strong>  Najafgarh, New Delhi, Delhi, 110043 ✨
+                </div>
+                <div class="profile-item">
+                    <span class="profile-icon">✨</span>
+                    <strong>Personality:</strong> Slim body, kind-hearted, cheerful, always smiling, and innocent 🎉
+                </div>
+                <div class="profile-item">
+                    <span class="profile-icon">🎨</span>
+                    <strong>Favorite Things:</strong> Train rides, Making memories, Fun surprises! 🚂💖
+                </div>
+                <div class="profile-item">
+                    <span class="profile-icon">🌈</span>
+                    <strong>Special Power:</strong> Spreading joy everywhere! 😊✨
+                </div>
+            </div>
+            <button class="btn" onclick="celebrateProfile()">🎉 Celebrate This Awesome Friend!</button>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Fun Messages
+        const funMessages = [
+            "Keep smiling, Train Friend! 😄",
+            "You are awesome! 🚂",
+            "Fun times ahead! 🎉",
+            "You make every journey special! 🌟",
+            "Your smile lights up the station! ✨",
+            "Adventure awaits you! 🗺️",
+            "You're the best travel buddy! 🎒",
+            "Keep being amazing! 💖",
+            "Your energy is contagious! ⚡",
+            "You rock this Fun Zone! 🎸",
+            "Stay cool, Train Friend! 😎",
+            "You're one in a million! 🌈"
+        ];
+
+        function showRandomMessage() {
+            const msg = funMessages[Math.floor(Math.random() * funMessages.length)];
+            const display = document.getElementById('messageDisplay');
+            display.innerHTML = `<div class="message-box">${msg}</div>`;
+            setTimeout(() => {
+                display.innerHTML = '';
+            }, 4000);
+            createFloatingHearts();
+        }
+
+        // Guess the Number Game
+        let secretNumber = Math.floor(Math.random() * 10) + 1;
+        
+        function checkGuess() {
+            const guess = parseInt(document.getElementById('guessInput').value);
+            const result = document.getElementById('guessResult');
+            
+            if (!guess || guess < 1 || guess > 10) {
+                result.innerHTML = '<p style="color: orange; margin-top: 15px;">⚠️ Please enter a number between 1 and 10!</p>';
+                return;
+            }
+            
+            if (guess === secretNumber) {
+                result.innerHTML = '<p style="color: green; font-size: 1.5em; margin-top: 15px;">🎉 Correct! You got it!</p>';
+                createConfetti();
+                secretNumber = Math.floor(Math.random() * 10) + 1;
+                setTimeout(() => {
+                    result.innerHTML = '';
+                    document.getElementById('guessInput').value = '';
+                }, 3000);
+            } else if (guess < secretNumber) {
+                result.innerHTML = '<p style="color: blue; margin-top: 15px;">⬆️ Try higher!</p>';
+            } else {
+                result.innerHTML = '<p style="color: blue; margin-top: 15px;">⬇️ Try lower!</p>';
+            }
+        }
+
+        // Mood Picker
+        function selectMood(emoji) {
+            const responses = {
+                '😄': "That's awesome! Keep that positive energy! 🌟",
+                '😎': "Cool vibes all day! You're amazing! ✨",
+                '🥳': "Party mode activated! Let's celebrate! 🎉",
+                '😌': "Peaceful and content! That's beautiful! 💖"
+            };
+            
+            document.getElementById('moodResult').innerHTML = 
+                `<div class="message-box">${responses[emoji]}</div>`;
+            createFloatingIcons(emoji, 15);
+            
+            setTimeout(() => {
+                document.getElementById('moodResult').innerHTML = '';
+            }, 4000);
+        }
+
+        // Rock Paper Scissors
+        let rpsScore = { wins: 0, losses: 0, ties: 0 };
+        
+        function playRPS(choice) {
+            const choices = ['rock', 'paper', 'scissors'];
+            const emojis = { rock: '✊', paper: '✋', scissors: '✌️' };
+            const computer = choices[Math.floor(Math.random() * 3)];
+            
+            let result = '';
+            if (choice === computer) {
+                result = `It's a tie! Both chose ${emojis[choice]}`;
+                rpsScore.ties++;
+            } else if (
+                (choice === 'rock' && computer === 'scissors') ||
+                (choice === 'paper' && computer === 'rock') ||
+                (choice === 'scissors' && computer === 'paper')
+            ) {
+                result = `🎉 You Win! ${emojis[choice]} beats ${emojis[computer]}`;
+                rpsScore.wins++;
+                createConfetti();
+            } else {
+                result = `😅 You Lose! ${emojis[computer]} beats ${emojis[choice]}`;
+                rpsScore.losses++;
+            }
+            
+            document.getElementById('rpsResult').innerHTML = 
+                `<div class="message-box">${result}</div>`;
+            document.getElementById('rpsScore').textContent = 
+                `Wins: ${rpsScore.wins} | Losses: ${rpsScore.losses} | Ties: ${rpsScore.ties}`;
+            
+            setTimeout(() => {
+                document.getElementById('rpsResult').innerHTML = '';
+            }, 3000);
+        }
+
+        // Floating Icons
+        function createFloatingHearts() {
+            createFloatingIcons('💖', 20);
+        }
+
+        function createFloatingTrains() {
+            createFloatingIcons('🚂', 15);
+        }
+
+        function createFloatingStars() {
+            createFloatingIcons('⭐', 25);
+        }
+
+        function createFloatingIcons(emoji, count) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const icon = document.createElement('div');
+                    icon.className = 'floating-icon';
+                    icon.textContent = emoji;
+                    icon.style.left = Math.random() * 100 + '%';
+                    icon.style.top = Math.random() * 100 + '%';
+                    document.body.appendChild(icon);
+                    
+                    setTimeout(() => icon.remove(), 3000);
+                }, i * 100);
+            }
+        }
+
+        // Confetti
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#6c5ce7', '#a29bfe', '#fd79a8'];
+            
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        function createMegaConfetti() {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => createConfetti(), i * 300);
+            }
+        }
+
+        // Emoji Rain
+        function emojiRain(emoji) {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const rain = document.createElement('div');
+                    rain.className = 'emoji-rain';
+                    rain.textContent = emoji;
+                    rain.style.left = Math.random() * 100 + '%';
+                    rain.style.top = '-50px';
+                    document.body.appendChild(rain);
+                    
+                    setTimeout(() => rain.remove(), 4000);
+                }, i * 100);
+            }
+        }
+
+        // Ultimate Surprise
+        function ultimateSurprise() {
+            createMegaConfetti();
+            setTimeout(() => emojiRain('🚂'), 500);
+            setTimeout(() => emojiRain('💖'), 1000);
+            setTimeout(() => emojiRain('🌟'), 1500);
+            setTimeout(() => createFloatingHearts(), 2000);
+            setTimeout(() => createFloatingStars(), 2500);
+            
+            const messages = document.getElementById('messageDisplay');
+            messages.innerHTML = '<div class="message-box">🎉 YOU ARE ABSOLUTELY AMAZING! 🎉</div>';
+            setTimeout(() => messages.innerHTML = '', 5000);
+        }
+
+        // Profile Celebration
+        function celebrateProfile() {
+            ultimateSurprise();
+            setTimeout(() => {
+                alert("🎉 This Train Friend is truly special! Keep being awesome! 🚂💖✨");
+            }, 1000);
+        }
+
+        // Initial welcome effect
+        window.addEventListener('load', () => {
+            setTimeout(createFloatingTrains, 500);
+        });
+    </script>
+</body>
+</html>
